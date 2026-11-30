@@ -5,7 +5,7 @@ export function CartProvider({ children }) {
     const [cart, setCart] = useState([]);
 
     // Agregar un producto o incrementar su cantidad
-    const addToCart = (product, quantity) => {
+    const addToCart = (product, quantity = 1) => {
         setCart((prevCart) => {
             const itemInCart = prevCart.find(
                 (item) => item.id === product.id
@@ -29,22 +29,22 @@ export function CartProvider({ children }) {
     //Eliminar un producto del carrito
 
     const removeItem = (productId) => {
-        const updatedCart = cart.filter (item => item.id !== productId );
-        setCart (updatedCart)
+        const updatedCart = cart.filter(item => item.id !== productId);
+        setCart(updatedCart)
     }
 
     // Verificar si un producto ya esta en el carrito
 
-    const isInCart = (productId) =>{
+    const isInCart = (productId) => {
         return cart.some(item => item.id === productId);
 
     }
 
 
-const getCantidadActual = (productId) => {
-    const item = cart.find(item => item.id === productId);
-    return item ? item.quantity : 0;
-};
+    const getCantidadActual = (productId) => {
+        const item = cart.find(item => item.id === productId);
+        return item ? item.quantity : 0;
+    };
 
     // Vaciar el carrito
     const clearCart = () => {
@@ -54,8 +54,9 @@ const getCantidadActual = (productId) => {
     // Obtener la cantidad total de unidades
     const getCartQuantity = () => {
         return cart.reduce(
-            (acc, item) => acc + item.quantity,0
-    )};
+            (acc, item) => acc + item.quantity, 0
+        )
+    };
 
     // Calcular el importe total
     const getCartTotal = () => {
@@ -64,6 +65,23 @@ const getCantidadActual = (productId) => {
             0
         );
     };
+
+    const updateQuantity = (productId, quantity) => {
+        if (quantity < 1) return
+
+        setCart((prevCart) =>
+            prevCart.map((item) =>
+                item.id === productId
+                    ? {
+                        ...item,
+                        quantity: item.stock != null
+                            ? Math.min(quantity, item.stock)
+                            : quantity
+                    }
+                    : item
+            )
+        )
+    }
 
     return (
         <CartContext.Provider
@@ -76,6 +94,7 @@ const getCantidadActual = (productId) => {
                 clearCart,
                 getCartQuantity,
                 getCartTotal,
+                updateQuantity
             }}
         >
             {children}

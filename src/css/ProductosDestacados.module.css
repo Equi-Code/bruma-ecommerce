@@ -25,3 +25,10 @@
   justify-content: center;
   margin-top: var(--space-md);
 }
+
+.estadoVacio {
+  text-align: center;
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-lg);
+} 

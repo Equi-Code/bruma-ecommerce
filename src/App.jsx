@@ -14,72 +14,92 @@ import GuiaMolienda from './components/Membresia/Guiamolienda.jsx';
 import MembresiaClub from './components/Membresia/MembresiaClub.jsx';
 import Entrada from "./pages/Entrada.jsx"
 import Gestion from './pages/Gestion';
+import Login from './pages/Login.jsx';
+
+
+import { AuthProvider } from './context/AuthContext.jsx';
+import RutaProtegida from './components/Auth/RutaProtegida.jsx';
+import MiCuenta from './pages/MiCuenta.jsx';
+import Registro from './pages/Registro.jsx';
+
 
 
 
 export default function App() {
   return (
-    <Routes>
 
-      <Route path="/" element={<Entrada />} />
 
-      <Route element={<Layout />}>
+    <AuthProvider>
 
-      <Route path="/inicio" element={<Home />} />
+      <Routes>
 
-      <Route path="/gestion" element={<Gestion />} />
-      
-{/* <Route
-    path="/productos"
-    element={
-        <section className="productos">
-            <ItemListContainer Mensaje="Productos Seleccionados" />
-        </section>
-    }
-/>*/}
+        <Route path="/" element={<Entrada />} />
 
-<Route
-    path="/productos"
-    element={
-      <>
-        <section className="productos">
-            <CatalogoFiltrable sincronizarUrl />
-        </section>
+        <Route element={<Layout />}>
 
-      <GuiaMolienda />
-      <MembresiaClub />
+          <Route path="/inicio" element={<Home />} />
 
-    </>
-    }
-/>
+          <Route path="/login" element={<Login />} />
+          <Route path="/registro" element={<Registro />} />
 
-                <Route
-          path="/nosotros"
-          element={<Nosotros />}
-        />    
+          <Route
+            path="/mi-cuenta"
+            element={
+              <RutaProtegida>
+                <MiCuenta />
+              </RutaProtegida>
+            }
+          />
 
-        <Route
-          path="/contacto"
-          element={<Contacto />}
-        />
+          <Route
+            path="/gestion"
+            element={
+              <RutaProtegida rolRequerido="admin">
+                <Gestion />
+              </RutaProtegida>
+            }
+          />
 
-        <Route path="/favoritos" element={<Favoritos />} />
+          <Route
+            path="/productos"
+            element={
+              <>
+                <section className="productos">
+                  <CatalogoFiltrable sincronizarUrl />
+                </section>
 
-        <Route
-          path="/login"
-          element={<Gestion />}
-        />
+                <GuiaMolienda />
+                <MembresiaClub />
 
-          <Route path = "/producto/:id" element={<ProductoDetalle />}></Route>
+              </>
+            }
+          />
+
+          <Route
+            path="/nosotros"
+            element={<Nosotros />}
+          />
+
+          <Route
+            path="/contacto"
+            element={<Contacto />}
+          />
+
+          <Route path="/favoritos" element={<Favoritos />} />
+
+
+
+          <Route path="/producto/:id" element={<ProductoDetalle />}></Route>
 
           <Route path="/carrito" element={<Cart />} />
 
-      </Route>
-          
-
-          
+        </Route>
 
 
-    </Routes>
+
+
+
+      </Routes>
+    </AuthProvider>
   );
 }

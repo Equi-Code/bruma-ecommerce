@@ -12,6 +12,7 @@ import {
 
 import { FormularioContainer } from '../components/Formulario/FormularioContainer';
 import Styles from '../css/Gestion.module.css';
+import GestionCupones from '../../src/components/cupones/GestionCupones.jsx';
 
 // Consulta Firestore y devuelve los productos.
 async function obtenerProductos() {
@@ -555,6 +556,8 @@ export default function Gestion() {
                         </span>
                     </footer>
                 </section>
+
+                <GestionCupones />
             </div>
 
             {/* Drawer de alta y edición */}

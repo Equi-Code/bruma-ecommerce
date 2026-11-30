@@ -1,108 +1,3 @@
-
-// import { useState, useEffect, useMemo } from 'react';
-// import ItemList from "./ItemList";
-// import { FILTROS_INICIALES, aplicarFiltros } from '../../utils/filtrosCatalogos';
-// import Filtros from "./Filtros";
-
-
-
-
-
-
-
-
-// export default function ItemListContainer() {
-    
-
-//     const [productos, setProductos] = useState([]);
-//     const [error, setError] = useState(null);
-//     const [cargando, setCargando] = useState(true); 
-
-//     const [filtros, setFiltros] = useState(FILTROS_INICIALES);
-
-//     useEffect(() => {
-
-
-
-//         fetch('/data/productos.json')
-//             .then((respuesta) => {
-//                 if (!respuesta.ok) {
-//                     throw new Error('No se pudo cargar la información de los productos');
-//                 }
-//                 return respuesta.json();
-//             })
-//             .then((datos) => {
-//                 setProductos(datos);
-//             })
-//             .catch((error) => {
-//                 setError(error.message);
-//             })
-//             .finally(() => {
-//                 setCargando(false);
-//             });
-//     }, []);
-
-//     const productosFiltrados = useMemo(() => {
-//         return aplicarFiltros(productos, filtros)
-//     }, [productos, filtros]);
-
-
-//     if (cargando) {
-//         return <p>Cargando productos, por favor espere...</p>;
-//     }
-//     if (error) {
-//         return <p>Error: {error}</p>;
-//     }
-
-//     return (
-
-//         <section >
-//             <div >
-//                 <p >BRUMA · CAFÉ DE ESPECIALIDAD</p>
-//                 <h1 >Nuestros cafés</h1>
-//                 <p>Explorá cafés de distintos orígenes y encontrá tu próximo
-//                     favorito.
-
-//                 </p>
-//             </div>
-
-
-//             <Filtros 
-//                 productos={productos} 
-//                 filtros={filtros} 
-//                 setFiltros={setFiltros} 
-//             />
-
-
-
-//             <div >
-//                 <p>
-//                     {productosFiltrados.length === 1
-//                         ? '1 café encontrado'
-//                         : `${productosFiltrados.length} cafés encontrados`}
-//                 </p>
-//             </div>
-
-//             {productosFiltrados.length > 0 ? (
-//                 <ItemList productos={productosFiltrados} />
-//             ) : (
-//                 <div className="catalogo-vacio">
-//                     <h2>No encontramos cafés</h2>
-//                     <p>
-//                         Probá cambiar los filtros o usar otros términos de
-//                         búsqueda.
-//                     </p>
-//                 </div>
-//             )}
-
-//         </section>
-
-//     );
-// }
-
-
-
-
 import { useState, useEffect, useMemo } from 'react';
 import { collection, getDocs } from 'firebase/firestore';
 
@@ -115,6 +10,7 @@ export default function ItemListContainer() {
     const [productos, setProductos] = useState([]);
     const [error, setError] = useState(null);
     const [cargando, setCargando] = useState(true);
+    const [intento, setIntento] = useState(0);
 
     const [filtros, setFiltros] = useState(FILTROS_INICIALES);
 
@@ -159,18 +55,39 @@ export default function ItemListContainer() {
         return () => {
             activo = false;
         };
-    }, []);
+    }, [intento]);
+
+    const reintentarCarga = () => {
+        setCargando(true);
+        setError(null);
+        setIntento((anterior) => anterior + 1);
+    };
 
     const productosFiltrados = useMemo(() => {
         return aplicarFiltros(productos, filtros);
     }, [productos, filtros]);
 
     if (cargando) {
-        return <p>Cargando productos, por favor esperá...</p>;
+        return (
+            <p className="catalogo-cargando" role="status">
+                Cargando nuestros cafés...
+            </p>
+        );
     }
 
     if (error) {
-        return <p role="alert">Error: {error}</p>;
+        return (
+            <div className="catalogo-error" role="alert">
+                <p>{error}</p>
+
+                <button
+                    type="button"
+                    onClick={reintentarCarga}
+                >
+                    Reintentar
+                </button>
+            </div>
+        );
     }
 
     return (

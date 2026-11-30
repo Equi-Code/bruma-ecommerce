@@ -1,4 +1,13 @@
 import { useState } from 'react'
+import {
+    collection,
+    getDocs,
+    query,
+    where,
+    limit
+} from 'firebase/firestore'
+
+import { db } from '../../firebase/config.js'
 import { Link } from 'react-router-dom'
 import { useCart } from './UseCart'
 import useProductos from './UseProductos'
@@ -12,7 +21,7 @@ import Styles from '../../css/Cart.module.css';
 // ⚠️ Valores de ejemplo: confirma que coincidan con las condiciones reales de tu tienda
 const ENVIO_GRATIS_DESDE = 20000
 const IVA = 1.21
-const CUPONES = { CATADOR: 10 } // código → % de descuento. Bórralo o cámbialo.
+
 
 const VENTAJAS_PAGO = [
     { icono: 'tarjeta', texto: 'Hasta 6 cuotas sin interés con bancos adheridos.' },
@@ -145,8 +154,9 @@ export default function Cart() {
     const { productos } = useProductos()
 
     const [codigo, setCodigo] = useState('')
-    const [cupon, setCupon] = useState(null) // { codigo, porcentaje }
-    const [estadoCupon, setEstadoCupon] = useState(null) // { tipo: 'ok' | 'error', texto }
+    const [cupon, setCupon] = useState(null)
+    const [estadoCupon, setEstadoCupon] = useState(null)
+    const [validandoCupon, setValidandoCupon] = useState(false)
 
     /* ---------- Carrito vacío ---------- */
     if (cart.length === 0) {
@@ -166,8 +176,13 @@ export default function Cart() {
     /* ---------- Cálculos ---------- */
     const subtotal = Number(getCartTotal())
     const unidades = cart.reduce((acc, item) => acc + item.quantity, 0)
-    const descuento = cupon ? Math.round((subtotal * cupon.porcentaje) / 100) : 0
-    const total = subtotal - descuento
+    const descuento = !cupon
+        ? 0
+        : cupon.tipoDescuento === 'porcentaje'
+            ? Math.round((subtotal * cupon.valor) / 100)
+            : Math.min(cupon.valor, subtotal)
+
+    const total = Math.max(0, subtotal - descuento)
     const iva = total - total / IVA // los precios ya incluyen IVA
 
     const faltaParaEnvio = Math.max(ENVIO_GRATIS_DESDE - total, 0)
@@ -179,18 +194,91 @@ export default function Cart() {
         .slice(0, 3)
 
     /* ---------- Acciones ---------- */
-    const aplicarCupon = (e) => {
+    const aplicarCupon = async (e) => {
         e.preventDefault()
-        const clave = codigo.trim().toUpperCase()
-        if (!clave) return
 
-        const porcentaje = CUPONES[clave]
-        if (porcentaje) {
-            setCupon({ codigo: clave, porcentaje })
-            setEstadoCupon({ tipo: 'ok', texto: `Cupón ${clave} aplicado: ${porcentaje}% de descuento.` })
-        } else {
-            setCupon(null)
-            setEstadoCupon({ tipo: 'error', texto: 'El código no es válido.' })
+        const clave = codigo.trim().toUpperCase()
+
+        if (!clave) {
+            setEstadoCupon({
+                tipo: 'error',
+                texto: 'Ingresá un código de descuento.'
+            })
+            return
+        }
+
+        try {
+            setValidandoCupon(true)
+            setEstadoCupon(null)
+
+            const referencia = collection(db, 'cupones')
+
+            const consulta = query(
+                referencia,
+                where('codigo', '==', clave),
+                limit(1)
+            )
+
+            const resultado = await getDocs(consulta)
+
+            if (resultado.empty) {
+                setCupon(null)
+                setEstadoCupon({
+                    tipo: 'error',
+                    texto: 'El código ingresado no existe.'
+                })
+                return
+            }
+
+            const documento = resultado.docs[0]
+            const datosCupon = documento.data()
+
+            if (datosCupon.activo !== true) {
+                setCupon(null)
+                setEstadoCupon({
+                    tipo: 'error',
+                    texto: 'Este cupón no se encuentra activo.'
+                })
+                return
+            }
+
+            const valor = Number(datosCupon.valor)
+
+            if (
+                !Number.isFinite(valor) ||
+                valor <= 0 ||
+                !['porcentaje', 'fijo'].includes(datosCupon.tipoDescuento) ||
+                (datosCupon.tipoDescuento === 'porcentaje' && valor > 100)
+            ) {
+                setCupon(null)
+                setEstadoCupon({
+                    tipo: 'error',
+                    texto: 'El cupón tiene una configuración inválida.'
+                })
+                return
+            }
+
+            setCupon({
+                codigo: datosCupon.codigo,
+                tipoDescuento: datosCupon.tipoDescuento,
+                valor
+            })
+
+            setEstadoCupon({
+                tipo: 'ok',
+                texto: `¡Cupón ${clave} aplicado correctamente!`
+            })
+
+        } catch (error) {
+            console.error('Error al validar cupón:', error)
+
+            setEstadoCupon({
+                tipo: 'error',
+                texto: 'No pudimos validar el cupón. Intentá nuevamente.'
+            })
+
+        } finally {
+            setValidandoCupon(false)
         }
     }
 
@@ -281,16 +369,16 @@ export default function Cart() {
                                                 <div className={Styles.productoAcciones}>
                                                     {item.lote && <span className={Styles.loteChip}>{item.lote}</span>}
 
-                                                        <button
-                                                            type="button"
-                                                            className={Styles.botonQuitar}
-                                                            onClick={() => removeItem(item.id)}
-                                                            aria-label={`Quitar ${item.nombre} de la bolsa`}
-                                                        >
-                                                            {ICONOS.quitar}
-                                                            Quitar
-                                                        </button>
-                                                
+                                                    <button
+                                                        type="button"
+                                                        className={Styles.botonQuitar}
+                                                        onClick={() => removeItem(item.id)}
+                                                        aria-label={`Quitar ${item.nombre} de la bolsa`}
+                                                    >
+                                                        {ICONOS.quitar}
+                                                        Quitar
+                                                    </button>
+
                                                 </div>
                                             </div>
                                         </td>
@@ -367,7 +455,12 @@ export default function Cart() {
 
                         {cupon && (
                             <div className={`${Styles.filaResumen} ${Styles.filaDescuento}`}>
-                                <dt>Cupón {cupon.codigo} (−{cupon.porcentaje}%)</dt>
+                                <dt>
+                                    Cupón {cupon.codigo}
+                                    {cupon.tipoDescuento === 'porcentaje'
+                                        ? ` (−${cupon.valor}%)`
+                                        : ' (importe fijo)'}
+                                </dt>
                                 <dd>−{formatearPrecio(descuento)}</dd>
                             </div>
                         )}
@@ -402,7 +495,13 @@ export default function Cart() {
                                 placeholder="Código catador"
                                 autoComplete="off"
                             />
-                            <button type="submit" className={Styles.botonAplicar}>Aplicar</button>
+                            <button
+                                type="submit"
+                                className={Styles.botonAplicar}
+                                disabled={validandoCupon}
+                            >
+                                {validandoCupon ? 'Validando...' : 'Aplicar'}
+                            </button>
                         </div>
                         {estadoCupon && (
                             <p
@@ -411,6 +510,20 @@ export default function Cart() {
                             >
                                 {estadoCupon.texto}
                             </p>
+                        )}
+
+                        {cupon && (
+                            <button
+                                type="button"
+                                className={Styles.enlaceSuave}
+                                onClick={() => {
+                                    setCupon(null)
+                                    setCodigo('')
+                                    setEstadoCupon(null)
+                                }}
+                            >
+                                Quitar cupón
+                            </button>
                         )}
                     </form>
 

@@ -937,3 +937,266 @@
         padding: 22px;
     }
 }
+
+
+/* =========================================
+   GESTIÓN DE CUPONES
+   ========================================= */
+
+.panelCupones {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 22px;
+    background: var(--superficie);
+    border: 1px solid var(--borde-suave);
+    border-radius: 4px;
+}
+
+.encabezadoCupones {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--borde-suave);
+}
+
+.encabezadoCupones h2 {
+    margin: 0;
+    font-family: 'Cormorant Garamond', 'EB Garamond', serif;
+    font-size: 29px;
+    font-weight: 500;
+}
+
+.encabezadoCupones p {
+    margin: 6px 0 0;
+    color: var(--texto-secundario);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.totalCupones {
+    padding: 7px 10px;
+    background: var(--superficie-secundaria);
+    color: var(--marron);
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.formularioCupon {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 0.7fr auto auto;
+    align-items: end;
+    gap: 12px;
+    padding: 17px;
+    background: var(--superficie-secundaria);
+    border: 1px solid var(--borde-suave);
+    border-radius: 4px;
+}
+
+.campoCupon {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campoCupon label {
+    color: var(--texto-secundario);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.campoCupon input,
+.campoCupon select {
+    width: 100%;
+    min-width: 0;
+    height: 39px;
+    padding: 0 10px;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 3px;
+    outline: none;
+    color: var(--texto);
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+}
+
+.campoCupon input:focus,
+.campoCupon select:focus {
+    border-color: var(--marron);
+}
+
+.estadoCupon {
+    min-height: 39px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--texto-secundario);
+    font-size: 10px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.estadoCupon input {
+    accent-color: var(--marron);
+}
+
+.listaCupones {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--borde-suave);
+}
+
+.filaCupon {
+    min-height: 67px;
+    display: grid;
+    grid-template-columns: minmax(150px, 1.5fr) minmax(90px, 0.7fr) minmax(80px, 0.6fr) auto;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--borde-suave);
+}
+
+.datosCupon {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.datosCupon strong {
+    overflow-wrap: anywhere;
+    color: var(--texto);
+    font-family: monospace;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.datosCupon span {
+    color: var(--texto-secundario);
+    font-size: 10px;
+}
+
+.valorCupon {
+    color: var(--marron);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.cuponActivo,
+.cuponInactivo {
+    width: fit-content;
+    padding: 5px 8px;
+    border-radius: 2px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.cuponActivo {
+    background: #f0f3ed;
+    color: #476d50;
+}
+
+.cuponInactivo {
+    background: #f2e9e4;
+    color: #895b42;
+}
+
+.botonEliminarCupon {
+    min-height: 31px;
+    padding: 0 10px;
+    background: transparent;
+    border: 1px solid var(--borde);
+    border-radius: 3px;
+    color: var(--error);
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.botonEliminarCupon:hover {
+    background: #f9e8e5;
+    border-color: var(--error);
+}
+
+.botonEliminarCupon:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.mensajeCuponError,
+.mensajeCuponExito {
+    margin: 0;
+    padding: 11px 13px;
+    border-radius: 3px;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.mensajeCuponError {
+    background: #f9e8e5;
+    color: var(--error);
+}
+
+.mensajeCuponExito {
+    background: #f0f3ed;
+    color: #476d50;
+}
+
+@media (max-width: 1050px) {
+    .formularioCupon {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .formularioCupon > button {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .panelCupones {
+        padding: 15px;
+    }
+
+    .encabezadoCupones {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .formularioCupon {
+        grid-template-columns: 1fr;
+    }
+
+    .formularioCupon > button {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    .filaCupon {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+    }
+
+    .filaCupon .valorCupon {
+        text-align: right;
+    }
+
+    .filaCupon .cuponActivo,
+    .filaCupon .cuponInactivo {
+        grid-column: 1;
+    }
+
+    .filaCupon .botonEliminarCupon {
+        grid-column: 2;
+        grid-row: 2;
+    }
+}
+

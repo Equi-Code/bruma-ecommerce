@@ -178,15 +178,15 @@ export default function Home() {
                 <div className={Styles.contenedor}>
 
                     <header className={Styles.encabezado}>
-                        <span className={Styles.etiqueta}>Catálogo estacional</span>
-
+                        <span className={Styles.etiqueta}>Ofertas BRUMA</span>
                         <h2 id="catalogo-titulo" className={Styles.tituloCatalogo}>
-                            Una selección para disfrutar
+                            Nuestros cafés en oferta
                         </h2>
 
+
                         <p className={Styles.descripcionCatalogo}>
-                            Origen, aroma y equilibrio en cada taza.
-                            Cafés seleccionados para descubrir nuevos sabores.
+                            Descubrí una selección especial de cafés de origen
+                            con promociones para disfrutar cada taza.
                         </p>
                     </header>
 
