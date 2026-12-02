@@ -9,6 +9,7 @@ export default function ItemList({ productos }) {
                     <Item
                         key={p.id}
                         id={p.id}
+                        firestoreId={p.firestoreId}
                         imagen={p.imagen}
                         nombre={p.nombre}
                         precio={p.precio}

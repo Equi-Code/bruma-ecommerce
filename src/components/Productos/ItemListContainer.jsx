@@ -25,6 +25,15 @@ export default function ItemListContainer() {
                 const referenciaProductos = collection(db, 'productos');
                 const resultado = await getDocs(referenciaProductos);
 
+                console.log(
+                    'Productos cargados desde Firestore:',
+                    datos.map(p => ({
+                        id: p.id,
+                        nombre: p.nombre,
+                        firestoreId: p.firestoreId
+                    }))
+                );
+
                 const datos = resultado.docs.map((documento) => ({
                     ...documento.data(),
                     // Conservamos el ID numérico original para los componentes
@@ -87,7 +96,11 @@ export default function ItemListContainer() {
                     Reintentar
                 </button>
             </div>
+
+
+
         );
+
     }
 
     return (
@@ -129,5 +142,9 @@ export default function ItemListContainer() {
                 </div>
             )}
         </section>
+
+
     );
+
+
 }

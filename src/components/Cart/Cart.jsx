@@ -8,7 +8,7 @@ import {
 } from 'firebase/firestore'
 
 import { db } from '../../firebase/config.js'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useCart } from './UseCart'
 import useProductos from './UseProductos'
 import Styles from '../../css/Cart.module.css';
@@ -151,12 +151,14 @@ export default function Cart() {
     // removeFromCart, updateQuantity y addToCart son opcionales: si tu hook aún no
     // los tiene, los controles correspondientes simplemente no se muestran.
     const { cart, clearCart, getCartTotal, updateQuantity, addToCart, removeItem } = useCart()
+    const navigate = useNavigate()
     const { productos } = useProductos()
 
     const [codigo, setCodigo] = useState('')
     const [cupon, setCupon] = useState(null)
     const [estadoCupon, setEstadoCupon] = useState(null)
     const [validandoCupon, setValidandoCupon] = useState(false)
+                    console.log('Productos del carrito:', cart);
 
     /* ---------- Carrito vacío ---------- */
     if (cart.length === 0) {
@@ -287,9 +289,17 @@ export default function Cart() {
     }
 
     const iniciarCompra = () => {
-        // TODO: reemplazar por la navegación al checkout o la pasarela de pago
-        alert('Próximamente: pasarela de pago.')
-    }
+        navigate('/checkout', {
+            state: {
+                items: cart,
+                subtotal,
+                descuento,
+                total,
+                cupon,
+            },
+        });
+    };
+
 
     return (
         <main className={Styles.pagina}>
@@ -358,7 +368,7 @@ export default function Cart() {
                                             <div className={Styles.productoInfo}>
                                                 {item.tipo && <p className={Styles.productoTipo}>{item.tipo}</p>}
                                                 <p className={Styles.productoNombre}>
-                                                    <Link to={`/productos/${item.id}`}>{item.nombre}</Link>
+                                                    <Link to={`/producto/${item.id}`}>{item.nombre}</Link>
                                                 </p>
                                                 {item.presentacion && (
                                                     <p className={Styles.productoSpec}>Presentación: <strong>{item.presentacion}</strong></p>
@@ -587,7 +597,7 @@ export default function Cart() {
                                                 Agregar +
                                             </button>
                                         ) : (
-                                            <Link to={`/productos/${p.id}`} className={Styles.botonAgregar}>
+                                            <Link to={`/producto/${p.id}`} className={Styles.botonAgregar}>
                                                 Ver detalle
                                             </Link>
                                         )}
@@ -598,6 +608,8 @@ export default function Cart() {
                     </div>
                 </section>
             )}
+
+
 
             {/* ============ Garantías ============ */}
             <ul className={Styles.garantias}>
@@ -611,7 +623,7 @@ export default function Cart() {
                     </li>
                 ))}
             </ul>
-
+                
         </main>
     )
 }

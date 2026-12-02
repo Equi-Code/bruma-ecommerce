@@ -52,6 +52,7 @@ const IconoMas = () => (
 
 export default function Item({
     id,
+    firestoreId,
     imagen,
     nombre,
     precio,
@@ -64,7 +65,15 @@ export default function Item({
 
     console.log('ID recibido por Item:', id, nombre);
 
-    const producto = { id, nombre, precio, stock, imagen }; //creado nuevo
+    const producto = {
+    id,
+    firestoreId,
+    nombre,
+    precio,
+    stock,
+    imagen,
+};
+    console.log('Firestore ID recibido por Item:', firestoreId);
 
     const [cantidad, setCantidad] = useState(1);
 

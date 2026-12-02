@@ -15,9 +15,9 @@ import MembresiaClub from './components/Membresia/MembresiaClub.jsx';
 import Entrada from "./pages/Entrada.jsx"
 import Gestion from './pages/Gestion';
 import Login from './pages/Login.jsx';
+import Checkout from './pages/Checkout.jsx';
 
 
-import { AuthProvider } from './context/AuthContext.jsx';
 import RutaProtegida from './components/Auth/RutaProtegida.jsx';
 import MiCuenta from './pages/MiCuenta.jsx';
 import Registro from './pages/Registro.jsx';
@@ -29,7 +29,6 @@ export default function App() {
   return (
 
 
-    <AuthProvider>
 
       <Routes>
 
@@ -59,6 +58,17 @@ export default function App() {
               </RutaProtegida>
             }
           />
+
+          <Route
+            path="/checkout"
+            element={
+              <RutaProtegida rolRequerido="cliente">
+                <Checkout />
+              </RutaProtegida>
+            }
+          />
+
+
 
           <Route
             path="/productos"
@@ -100,6 +110,6 @@ export default function App() {
 
 
       </Routes>
-    </AuthProvider>
+
   );
 }

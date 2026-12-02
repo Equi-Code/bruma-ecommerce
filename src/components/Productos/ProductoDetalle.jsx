@@ -161,26 +161,25 @@ function Detalle({ producto, relacionados }) {
     const incrementar = () => setCantidad((c) => Math.min(c + 1, producto.stock))
     const decrementar = () => setCantidad((c) => Math.max(c - 1, 1))
 
-const agregarAlCarrito = () => {
-    const productoCarrito = {
-        ...producto,
-        precio,
-        presentacion: presentacion?.label ?? null,
-        molienda: molienda ?? null,
+    const agregarAlCarrito = () => {
+        const productoCarrito = {
+            ...producto,
+            precio,
+            presentacion: presentacion?.label ?? null,
+            molienda: molienda ?? null,
+        }
+
+        addToCart(productoCarrito, cantidad)
+
+        const detalle = [presentacion?.label, molienda]
+            .filter(Boolean)
+            .join(' · ')
+
+        alert(
+            `Agregaste ${cantidad} × ${producto.nombre}${detalle ? ` (${detalle})` : ''
+            }`
+        )
     }
-
-    addToCart(productoCarrito, cantidad)
-
-    const detalle = [presentacion?.label, molienda]
-        .filter(Boolean)
-        .join(' · ')
-
-    alert(
-        `Agregaste ${cantidad} × ${producto.nombre}${
-            detalle ? ` (${detalle})` : ''
-        }`
-    )
-}
 
     const tieneFicha = producto.ficha || producto.perfil || producto.notas?.length || producto.perfilTexto
 
@@ -445,6 +444,8 @@ const agregarAlCarrito = () => {
                             {relacionados.map((p) => (
                                 <Item
                                     key={p.id}
+                                    id={p.id}
+                                    firestoreId={p.firestoreId}
                                     imagen={p.imagen}
                                     nombre={p.nombre}
                                     precio={p.precio}

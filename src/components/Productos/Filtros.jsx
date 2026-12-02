@@ -244,6 +244,7 @@ export default function CatalogoFiltrable({ compacto = false, limite, sincroniza
                         <Item
                             key={p.id}
                             id={p.id}
+                            firestoreId={p.firestoreId}
                             imagen={p.imagen}
                             nombre={p.nombre}
                             precio={p.precio}
