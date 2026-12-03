@@ -4,12 +4,12 @@ import { getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyAQ-19g8-1COg_pDIB3PTym7RSijFTaV3E",
-    authDomain: "bruma-ecommerce-react.firebaseapp.com",
-    projectId: "bruma-ecommerce-react",
-    storageBucket: "bruma-ecommerce-react.firebasestorage.app",
-    messagingSenderId: "931530724005",
-    appId: "1:931530724005:web:40145fc37c3d02e5e9334c"
+    apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+    authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+    projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+    storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+    messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+    appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
 
 // Inicializamos Firebase
