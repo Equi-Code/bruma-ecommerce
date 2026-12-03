@@ -1,4 +1,4 @@
-::: {align="center"}
+:::
 # ☕ BRUMA --- Café de Especialidad
 
 **E-commerce de café de especialidad con catálogo filtrable, carrito,
@@ -473,10 +473,10 @@ domains**.
 
 Desarrollado por **Ezequiel Riente \| EquiCode**.
 
-Repositorio: <https://github.com/Equi-Code/bruma-ecommerce>
+Repositorio: <https://github.com/Equi-Code/bruma-ecommerce.git>
 
 ------------------------------------------------------------------------
 
-::: {align="center"}
+:::
 Hecho con ☕ en Buenos Aires.
 :::
