@@ -1,6 +1,6 @@
 import Styles from '../../css/TarjetaProducto.module.css'
 // import { useEffect, useState } from 'react'
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useFavoritos } from '../../utils/useFavoritos.js';
 import { Link } from 'react-router-dom'
 import { useCart } from '../Cart/UseCart'
@@ -66,13 +66,13 @@ export default function Item({
     console.log('ID recibido por Item:', id, nombre);
 
     const producto = {
-    id,
-    firestoreId,
-    nombre,
-    precio,
-    stock,
-    imagen,
-};
+        id,
+        firestoreId,
+        nombre,
+        precio,
+        stock,
+        imagen,
+    };
     console.log('Firestore ID recibido por Item:', firestoreId);
 
     const [cantidad, setCantidad] = useState(1);
@@ -98,16 +98,24 @@ export default function Item({
     // }
 
     const { addToCart } = useCart();
+    const [confirmacion, setConfirmacion] = useState(null);
+
+    useEffect(() => {
+        if (!confirmacion) return;
+
+        const temporizador = setTimeout(() => {
+            setConfirmacion(null);
+        }, 2500);
+
+        return () => clearTimeout(temporizador);
+    }, [confirmacion]);
 
     const handleAddToCart = () => {
         if (agotado || cantidad < 1) return;
 
         addToCart(producto, cantidad);
 
-        alert(
-            `Agregaste ${cantidad} ${cantidad === 1 ? 'unidad' : 'unidades'
-            } de ${nombre} al carrito.`
-        );
+        setConfirmacion({ cantidad, momento: Date.now() });
     };
 
     const claseTarjeta = [Styles.tarjeta, agotado && Styles.agotada].filter(Boolean).join(' ')
@@ -133,7 +141,11 @@ export default function Item({
                 )}
 
                 {/* El aviso de stock solo aparece cuando importa */}
-                {agotado && <span className={`${Styles.aviso} ${Styles.avisoAgotado}`}>Agotado</span>}
+                {agotado && (
+                    <span className={`${Styles.aviso} ${Styles.avisoAgotado}`}>
+                        SIN STOCK
+                    </span>
+                )}
                 {stockBajo && (
                     <span className={`${Styles.aviso} ${Styles.avisoBajo}`}>
                         Últimas {stock} unidades
@@ -218,6 +230,13 @@ export default function Item({
                         {agotado ? 'Sin stock' : 'Agregar'}
                     </button>
                 </div>
+
+                {confirmacion && (
+                    <p className={Styles.confirmacionAgregado} role="status">
+                        <span>✓</span> Agregaste {confirmacion.cantidad}{' '}
+                        {confirmacion.cantidad === 1 ? 'unidad' : 'unidades'} al carrito.
+                    </p>
+                )}
 
             </div>
         </article>

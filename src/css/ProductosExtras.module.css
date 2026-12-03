@@ -193,17 +193,16 @@
 
 .clubBanda {
   /* Tema claro */
-  --club-fondo: #171614;
-  --club-tarjeta: #24211D;
-  --club-plan: #302C27;
-  --club-texto: #F3EFE7;
-  --club-suave: rgba(243, 239, 231, 0.8);
-  --club-linea: rgba(243, 239, 231, 0.12);
-  --club-dorado: #D4B27A;
-  --club-boton: #8A6A4A;
+  --club-fondo: var(--surface);
+  --club-tarjeta: var(--code-bg);
+  --club-plan: var(--bg);
+  --club-texto: var(--text-h);
+  --club-suave: var(--text);
+  --club-linea: var(--border);
+  --club-dorado: var(--accent-hover);
+  --club-boton: var(--accent);
+  --club-boton-texto: var(--on-accent);
 
-  /* Cancela el margin-top del footer para que la banda quede pegada a él.
-     Si cambias el margin-top del footer, cambia también este valor. */
   margin-bottom: calc(-1 * var(--space-xl));
   padding: var(--space-xl) var(--space-md);
 
@@ -213,9 +212,15 @@
 
 @media (prefers-color-scheme: dark) {
   .clubBanda {
-    --club-fondo: #0E0D0C;
-    --club-tarjeta: #1B1916;
-    --club-plan: #26231F;
+    --club-fondo: #171614;
+    --club-tarjeta: #24211D;
+    --club-plan: #302C27;
+    --club-texto: var(--text-h);
+    --club-suave: var(--text);
+    --club-linea: var(--border);
+    --club-dorado: #D4B27A;
+    --club-boton: var(--accent);
+    --club-boton-texto: var(--on-accent);
   }
 }
 
@@ -242,7 +247,7 @@
   margin-bottom: var(--space-md);
   padding: 6px 12px;
 
-  background-color: rgba(243, 239, 231, 0.08);
+  background-color: var(--accent-bg);
   border-radius: 999px;
 
   color: var(--club-texto);
@@ -374,7 +379,7 @@
   border: 1px solid var(--club-boton);
   border-radius: var(--radius-sm);
 
-  color: #FFFFFF;
+  color: var(--club-boton-texto);
 
   font-size: 0.75rem;
   font-weight: 700;
@@ -394,9 +399,10 @@
   color: #171614;
 }
 
-.planBoton:focus-visible {
-  outline: 2px solid var(--club-texto);
-  outline-offset: 3px;
+.planBoton:hover {
+  background-color: var(--club-dorado);
+  border-color: var(--club-dorado);
+  color: var(--on-accent);
 }
 
 .planNota {

@@ -158,7 +158,7 @@ export default function Cart() {
     const [cupon, setCupon] = useState(null)
     const [estadoCupon, setEstadoCupon] = useState(null)
     const [validandoCupon, setValidandoCupon] = useState(false)
-                    console.log('Productos del carrito:', cart);
+    console.log('Productos del carrito:', cart);
 
     /* ---------- Carrito vacío ---------- */
     if (cart.length === 0) {
@@ -261,10 +261,11 @@ export default function Cart() {
             }
 
             setCupon({
+                cuponId: documento.id,
                 codigo: datosCupon.codigo,
                 tipoDescuento: datosCupon.tipoDescuento,
                 valor
-            })
+            });
 
             setEstadoCupon({
                 tipo: 'ok',
@@ -623,7 +624,7 @@ export default function Cart() {
                     </li>
                 ))}
             </ul>
-                
+
         </main>
     )
 }

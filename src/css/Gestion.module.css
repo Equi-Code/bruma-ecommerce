@@ -1,17 +1,16 @@
-
 /* =========================================
    BRUMA - PANEL DE ADMINISTRACIÓN
    ========================================= */
 
 .gestion {
-    --fondo: #F3EFE7;
-    --superficie: #FFFFFF;
-    --superficie-secundaria: #F1EDE5;
-    --texto: #1C1C17;
-    --texto-secundario: #494640;
-    --marron: #77583A;
-    --borde: #CBC6BD;
-    --borde-suave: #D9D3C9;
+    --fondo: var(--bg);
+    --superficie: var(--surface);
+    --superficie-secundaria: var(--code-bg);
+    --texto: var(--text-h);
+    --texto-secundario: var(--text);
+    --marron: var(--accent);
+    --borde: var(--border);
+    --borde-suave: var(--border);
     --error: #BA1A1A;
 
     min-height: 100vh;
@@ -62,7 +61,7 @@
     color: var(--marron);
 }
 
-.migas > span:nth-child(even) {
+.migas>span:nth-child(even) {
     color: #aaa49a;
 }
 
@@ -160,8 +159,8 @@
 }
 
 .botonPrincipal {
-    background: #000;
-    color: #fff;
+    background: var(--text-h);
+    color: var(--bg);
 }
 
 .botonPrincipal:hover {
@@ -227,7 +226,7 @@
     font-size: 17px;
 }
 
-.tarjetaIndicador > strong {
+.tarjetaIndicador>strong {
     display: block;
     margin-top: 10px;
     overflow-wrap: anywhere;
@@ -278,7 +277,7 @@
     color: #777168;
 }
 
-.busqueda > span {
+.busqueda>span {
     font-size: 21px;
     line-height: 1;
 }
@@ -335,9 +334,9 @@
 }
 
 .filtroActivo {
-    background: #000;
-    border-color: #000;
-    color: #fff;
+    background: var(--text-h);
+    border-color: var(--text-h);
+    color: var(--bg);
 }
 
 /* =========================================
@@ -349,12 +348,7 @@
     min-width: 950px;
     display: grid;
     grid-template-columns:
-        minmax(260px, 2.2fr)
-        minmax(105px, 0.85fr)
-        minmax(100px, 0.75fr)
-        minmax(120px, 0.9fr)
-        minmax(100px, 0.75fr)
-        minmax(95px, 0.65fr);
+        minmax(260px, 2.2fr) minmax(105px, 0.85fr) minmax(100px, 0.75fr) minmax(120px, 0.9fr) minmax(100px, 0.75fr) minmax(95px, 0.65fr);
     align-items: center;
     gap: 12px;
 }
@@ -385,7 +379,7 @@
 }
 
 .filaProducto:hover {
-    background: #faf8f4;
+    background: var(--superficie-secundaria);
 }
 
 .columnaProducto {
@@ -438,7 +432,7 @@
     white-space: nowrap;
 }
 
-.datosProducto > span {
+.datosProducto>span {
     overflow: hidden;
     color: var(--texto-secundario);
     font-size: 10px;
@@ -491,7 +485,7 @@
     white-space: nowrap;
 }
 
-.datoStock > span:last-child {
+.datoStock>span:last-child {
     color: var(--texto-secundario);
     font-size: 9px;
 }
@@ -583,7 +577,7 @@
 
 .pieTabla {
     padding: 12px 15px;
-    background: #faf8f4;
+    background: var(--superficie-secundaria);
     border-top: 1px solid var(--borde-suave);
     color: var(--texto-secundario);
     font-size: 10px;
@@ -695,7 +689,7 @@
 /* El formulario conserva su propio CSS.
    Estos ajustes adaptan el contenedor al drawer. */
 
-.drawerContenido > * {
+.drawerContenido>* {
     width: 100%;
     max-width: 100%;
     margin: 0;
@@ -865,7 +859,7 @@
         padding: 12px;
     }
 
-    .tarjetaIndicador > strong {
+    .tarjetaIndicador>strong {
         font-size: 23px;
     }
 
@@ -904,7 +898,7 @@
         font-size: 8px;
     }
 
-    .tarjetaIndicador > strong {
+    .tarjetaIndicador>strong {
         font-size: 20px;
     }
 
@@ -1156,7 +1150,7 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .formularioCupon > button {
+    .formularioCupon>button {
         grid-column: 1 / -1;
     }
 }
@@ -1175,7 +1169,7 @@
         grid-template-columns: 1fr;
     }
 
-    .formularioCupon > button {
+    .formularioCupon>button {
         grid-column: auto;
         width: 100%;
     }
@@ -1200,3 +1194,79 @@
     }
 }
 
+/* =========================================
+   BRUMA - MODO OSCURO
+   ========================================= */
+
+@media (prefers-color-scheme: dark) {
+
+    .gestion {
+        color-scheme: dark;
+    }
+
+    .botonPrincipal,
+    .filtroActivo {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--on-accent);
+    }
+
+    .botonPrincipal:hover,
+    .filtroActivo:hover {
+        background: #A99170;
+        border-color: #A99170;
+    }
+
+    .filaProducto {
+        border-bottom-color: var(--borde);
+    }
+
+    .filaProducto:hover,
+    .pieTabla {
+        background: #24211E;
+    }
+
+    .etiquetaEstado.disponible,
+    .cuponActivo {
+        background: #23392F;
+        color: #9BC9A8;
+        border-color: #365743;
+    }
+
+    .etiquetaEstado.bajo {
+        background: #45351F;
+        color: #E8BD75;
+        border-color: #76572E;
+    }
+
+    .etiquetaEstado.agotado,
+    .cuponInactivo {
+        background: #402C27;
+        color: #D9A18C;
+        border-color: #654438;
+    }
+
+    .accionesFila button:last-child:hover,
+    .botonEliminarCupon:hover {
+        background: #402C27;
+    }
+
+    .modalIcono {
+        background: #402C27;
+    }
+
+    .mensajeCuponError {
+        background: #402C27;
+        color: #F0B5A8;
+    }
+
+    .mensajeCuponExito {
+        background: #23392F;
+        color: #9BC9A8;
+    }
+
+    .campoCupon input,
+    .campoCupon select {
+        color-scheme: dark;
+    }
+}

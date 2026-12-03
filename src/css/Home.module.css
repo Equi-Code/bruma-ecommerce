@@ -722,39 +722,20 @@
    Oscuro → marrón espresso, texto crema y detalles dorados
    ========================= */
 
-.guia {
-  /* Tema claro */
-  --guia-bg: var(--accent);
-  --guia-fg: #FFFFFF;
-  --guia-fg-soft: #FFFFFF;
-  --guia-etiqueta: #FFFFFF;
-  --guia-borde: transparent;
-  --guia-btn-bg: #FFFFFF;
-  --guia-btn-fg: #6F533A;
-  --guia-btn-borde: #FFFFFF;
+/* =========================
+   4) Guía de degustación y suscripciones
+   Integrada con la paleta global de BRUMA
+   ========================= */
 
-  /* Cancela el margin-top del footer para que la banda quede pegada a él */
+.guia {
+  /* Cancela el margin-top del footer para que la sección quede pegada */
   margin: 0 0 calc(-1 * var(--space-xl));
   padding: var(--space-xl) var(--space-md);
 
-  background-color: var(--guia-bg);
-  color: var(--guia-fg);
-  border-top: 1px solid var(--guia-borde);
+  background-color: var(--surface);
+  color: var(--text);
 
   text-align: center;
-}
-
-@media (prefers-color-scheme: dark) {
-  .guia {
-    --guia-bg: #2A2119;
-    --guia-fg: #F3EFE7;
-    --guia-fg-soft: rgba(243, 239, 231, 0.85);
-    --guia-etiqueta: #D4B27A;
-    --guia-borde: rgba(212, 178, 122, 0.25);
-    --guia-btn-bg: #D4B27A;
-    --guia-btn-fg: #171614;
-    --guia-btn-borde: #D4B27A;
-  }
 }
 
 .guiaEtiqueta {
@@ -766,7 +747,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
 
-  color: var(--guia-etiqueta);
+  color: var(--accent-hover);
 }
 
 .guiaTitulo {
@@ -778,7 +759,7 @@
   line-height: 1.05;
   text-wrap: balance;
 
-  color: var(--guia-fg);
+  color: var(--text-h);
 }
 
 .guiaTexto {
@@ -788,7 +769,7 @@
   font-size: 1.05rem;
   line-height: 1.7;
 
-  color: var(--guia-fg-soft);
+  color: var(--text);
 }
 
 .guiaAcciones {
@@ -804,7 +785,7 @@
 
   padding: 14px 32px;
 
-  border: 1px solid transparent;
+  border: 1px solid var(--accent);
   border-radius: var(--radius-sm);
 
   text-decoration: none;
@@ -820,35 +801,37 @@
     transform var(--ease);
 }
 
-/* Relleno: blanco en claro, dorado en oscuro */
+/* Botón principal: acento de marca */
 .botonPrincipal {
-  background-color: var(--guia-btn-bg);
-  border-color: var(--guia-btn-borde);
-  color: var(--guia-btn-fg);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 
 .botonPrincipal:hover {
-  background-color: transparent;
-  color: var(--guia-btn-borde);
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--on-accent);
   transform: translateY(-2px);
 }
 
-/* Solo contorno */
+/* Botón secundario: contorno */
 .botonSecundario {
   background-color: transparent;
-  border-color: var(--guia-fg);
-  color: var(--guia-fg);
+  border-color: var(--accent);
+  color: var(--accent-hover);
 }
 
 .botonSecundario:hover {
-  background-color: var(--guia-fg);
-  color: var(--guia-bg);
+  background-color: var(--accent-bg);
+  border-color: var(--accent-hover);
+  color: var(--text-h);
   transform: translateY(-2px);
 }
 
 .botonPrincipal:focus-visible,
 .botonSecundario:focus-visible {
-  outline: 2px solid var(--guia-fg);
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
